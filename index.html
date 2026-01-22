@@ -4,38 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>System Interface</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              charcoal: '#1F1F1F',
-              grid: '#333333',
-              paper: '#E6E2D6',
-              paperDark: '#D9D5C9',
-              accent: '#F25C33', // The vibrant orange
-              ink: '#1A1A1A',
-            },
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-              serif: ['DM Serif Display', 'serif'],
-              mono: ['JetBrains Mono', 'monospace'],
-            },
-            spacing: {
-              '128': '32rem',
-            },
-            animation: {
-              'spin-slow': 'spin 12s linear infinite',
-              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            }
-          }
-        }
-      }
-    </script>
     <style>
       /* Custom utility for the dot pattern */
       .bg-dot-pattern {
@@ -120,5 +92,6 @@
 </head>
   <body class="bg-charcoal text-paper antialiased overflow-x-hidden selection:bg-accent selection:text-white">
     <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
   </body>
 </html>

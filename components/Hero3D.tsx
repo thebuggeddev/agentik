@@ -6,6 +6,7 @@ export const Hero3D = () => {
 
   useEffect(() => {
     if (!mountRef.current) return;
+    const mount = mountRef.current;
 
     // Setup Scene
     const scene = new THREE.Scene();
@@ -20,7 +21,7 @@ export const Hero3D = () => {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(300, 300);
     renderer.setPixelRatio(window.devicePixelRatio);
-    mountRef.current.appendChild(renderer.domElement);
+    mount.appendChild(renderer.domElement);
 
     // Group to hold our custom geometry
     const group = new THREE.Group();
@@ -73,8 +74,8 @@ export const Hero3D = () => {
 
     return () => {
       cancelAnimationFrame(frameId);
-      if (mountRef.current && renderer.domElement) {
-        mountRef.current.removeChild(renderer.domElement);
+      if (renderer.domElement && mount.contains(renderer.domElement)) {
+        mount.removeChild(renderer.domElement);
       }
       renderer.dispose();
     };
